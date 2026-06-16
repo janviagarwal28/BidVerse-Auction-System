@@ -1,194 +1,262 @@
-# Auction Website
+# BidVerse – Real-Time Online Auction Platform
 
-In this repo you will find the code and instructions to host an auction website for free using GitHub Pages and Firebase anonymous authentication & databases.
+## Overview
 
-This is a project I originally worked on for a charity event and I've been improving it in my spare time ever since. Contributions and suggestions are welcome!
+BidVerse is a modern real-time online auction platform developed using React.js, Firebase, and Bootstrap. The platform enables users to participate in live auctions, place bids on products, monitor real-time bidding activity, purchase products through a simulated checkout process, and apply to become sellers.
 
-## Table of contents
+The project aims to replicate the functionality of modern auction websites by providing instant bid updates, live auction countdown timers, user authentication, seller onboarding, and administrative controls.
 
-- [Table of contents](#table-of-contents)
-- [Features](#features)
-- [Setup](#setup)
-  - [Environment](#environment)
-  - [Items](#items)
-  - [Firebase](#firebase)
-    - [Creating a project](#creating-a-project)
-    - [Authentication](#authentication)
-    - [Firestore Database](#firestore-database)
-  - [Creating an admin account](#creating-an-admin-account)
-  - [Initialising the auction](#initialising-the-auction)
+BidVerse demonstrates the practical implementation of real-time web technologies, cloud database integration, responsive design principles, and user-centered application development.
 
-## Features
+---
 
-Realtime bidding using event listeners (no need to refresh page).
+## Key Features
 
-Built with Bootstrap so everything is reactive:
+### Real-Time Bidding System
 
-<p>
-  <img src="./readme/homepage_desktop.png" width=55%>
-  <img src="./readme/homepage_mobile.png" width="19.1%">
-</p>
+* Users can place bids on available auction items.
+* Bid updates are reflected instantly without requiring page refreshes.
+* All connected users can view bid changes in real time.
+* Highest bid values update dynamically across the platform.
 
-Device based login requiring only a username to be provided (no need to store sensitive information):
+### Live Auction Monitoring
 
-<img src="./readme/loginpage.png" width=74.3%>
+* Real-time countdown timers display the remaining auction duration.
+* Auction status updates automatically when an auction ends.
+* Users can continuously track ongoing auctions.
 
-Popup additional item details and an additional image (same image was used for demo):
+### User Authentication
 
-<img src="./readme/bidpage.png" width=74.3%>
+* Secure user login and registration using Firebase Authentication.
+* Individual user sessions are maintained securely.
+* User-specific actions and bidding activities are tracked.
 
-Admin page for administrators to monitor the auction more easily and see who's winning:
+### Product Listing and Auction Management
 
-<img src="./readme/adminpage.png" width=74.3%>
+* Multiple products can be displayed simultaneously.
+* Each product contains detailed information including:
 
-## Setup
+  * Title
+  * Description
+  * Images
+  * Starting Price
+  * Current Highest Bid
+  * Remaining Time
 
-Here we will cover how to add your own information to the auctions themselves, finally how to connect it all to Firebase to enable user login and bidding.
+### Buy Now Functionality
 
-### Environment
+* Users can directly purchase products using a simulated checkout process.
+* A dedicated purchase form collects customer information.
+* Successful purchases display confirmation dialogs.
 
-To develop and deploy your own auction, you'll need to install Node.js v22 (LTS). To do this, follow the instructions [here](https://nodejs.org/en/learn/getting-started/how-to-install-nodejs).
+### Become a Seller Portal
 
-Then, install the required packages as follows:
+* Users can apply to become sellers through a dedicated registration page.
+* Comprehensive seller application form includes:
 
-```shell
+  * Personal Information
+  * Business Information
+  * Product Categories
+  * Experience Details
+  * Contact Information
+
+### Admin Dashboard
+
+* Administrative panel for monitoring auction activity.
+* View all listed products and bids.
+* Update product information.
+* Manage auction data.
+* Perform administrative operations efficiently.
+
+### Responsive User Interface
+
+* Fully responsive design using Bootstrap.
+* Optimized for:
+
+  * Desktop Devices
+  * Tablets
+  * Mobile Phones
+* Consistent user experience across screen sizes.
+
+### Firebase Integration
+
+* Real-time data synchronization.
+* Cloud-based data storage.
+* Fast and reliable backend services.
+* Scalable architecture for future expansion.
+
+---
+
+## Technology Stack
+
+### Frontend
+
+* React.js
+* JavaScript (ES6+)
+* HTML5
+* CSS3
+* Bootstrap 5
+* Vite
+
+### Backend Services
+
+* Firebase Authentication
+* Firebase Firestore Database
+* Firebase Hosting
+
+### Development Tools
+
+* Visual Studio Code
+* Git
+* GitHub
+* npm
+
+---
+
+## System Architecture
+
+### Client Layer
+
+The client layer consists of React-based user interfaces responsible for rendering auction data, managing user interactions, processing bids, and displaying real-time updates.
+
+### Application Layer
+
+The application layer handles:
+
+* Business Logic
+* Bid Processing
+* User Authentication
+* Seller Registration
+* Auction Management
+* Purchase Workflow
+
+### Database Layer
+
+Firebase Firestore serves as the cloud database responsible for:
+
+* Storing Product Information
+* Managing User Data
+* Maintaining Bid Records
+* Synchronizing Real-Time Updates
+
+### Administration Layer
+
+The administration layer enables monitoring and management of auction activities through dedicated administrative interfaces.
+
+---
+
+## Project Modules
+
+### Home Module
+
+Displays all active auction products along with:
+
+* Product Images
+* Product Details
+* Current Highest Bid
+* Remaining Auction Time
+
+### Bidding Module
+
+Allows users to:
+
+* Place New Bids
+* View Bid History
+* Track Current Winning Amount
+
+### Product Details Module
+
+Provides detailed information about each auction item.
+
+### Buy Now Module
+
+Handles:
+
+* Customer Information Collection
+* Purchase Confirmation
+* Transaction Simulation
+
+### Seller Registration Module
+
+Allows users to submit seller applications for platform participation.
+
+### Admin Module
+
+Provides auction monitoring and management capabilities.
+
+---
+
+## Installation Guide
+
+### Clone Repository
+
+```bash
+git clone https://github.com/janviagarwal28/BidVerse-Auction-System.git
+```
+
+### Navigate to Project Directory
+
+```bash
+cd BidVerse-Auction-System
+```
+
+### Install Dependencies
+
+```bash
 npm install
 ```
 
-You can start the development server by running:
+### Run Development Server
 
-```shell
+```bash
 npm run dev
 ```
 
-You can build for production and preview the production build by running:
+### Build for Production
 
-```shell
+```bash
 npm run build
+```
+
+### Preview Production Build
+
+```bash
 npm run preview
 ```
 
-Your website will deploy automatically using the [.github\workflows\pages.yml](.github\workflows\pages.yml).
+---
 
-### Items
+## Advantages of the System
 
-First, set `demo = false` in [src/App.jsx](src\App.jsx) (this stop the timers from automatically resetting).
+* Real-time bid synchronization
+* User-friendly interface
+* Responsive design
+* Secure authentication
+* Cloud database integration
+* Easy administration
+* Scalable architecture
+* Improved user engagement
+* Simplified auction management
 
-Then, populate [public\items.yml](public\items.yml) with the information for of the items you'll be putting up for auction. The fields are:
-- `id` (`Number`): the ID of the item
-- `primaryImage` (`String`): URL of the primary image (relative if included in `public`, absolute if hosted elsewhere)
-- `title` (`String`): item title
-- `subtitle` (`String`): item subtitle
-- `detail` (`String`): item detail text
-- `secondaryImage` (`String`): URL of the secondary image (relative if included in `public`, absolute if hosted elsewhere)
-- `currency` (`String`): the currency symbol to use
-- `amount` (`Number`): item starting price,
-- `endTime` (`string`): item end time in [ISO 8601 format](https://tc39.es/ecma262/#sec-date-time-string-format) (`YYYY-MM-DDTHH:mm:ss.sssZ`)
+---
 
-### Firebase
+## Future Enhancements
 
-Here we will cover how to set up your Firebase project and then how to enable the Firebase authentication and database respectively.
+* Online Payment Gateway Integration
+* Email Notifications
+* SMS Alerts
+* AI-Based Bid Recommendations
+* Seller Verification System
+* Auction Analytics Dashboard
+* Product Recommendation Engine
+* Mobile Application Development
+* Multi-Language Support
+* Advanced Search and Filtering
 
-#### Creating a project
+---
 
-You can create a project using the following steps:
-- Head to the [Firebase console](https://console.firebase.google.com/) where you can manage your projects.
-- Click `Add project` and name your project.
-- Then you may enable or disable Google Analytics at your discretion.
-- You will then be taken to your project's overview where you will add a web app to your project by clicking `Add app` and selecting the web app icon (the app's name is arbitrary and is only used to identify the app within your project if, for example, you had multiple apps in the same project).
-- Now that you have created an app you should be shown a code snippet containing `firebaseConfig`. Copy everything inside `firebaseConfig` to the `firebaseConfig` variable in [src\firebase\config.jsx](src\firebase\config.jsx).
+## Project Outcome
 
-> The code snippet containing `firebaseConfig` and the current version can be found in `Project settings` if you need to refer to it later.
+BidVerse successfully demonstrates the implementation of a real-time auction platform capable of handling live bidding, user management, seller onboarding, and administrative monitoring through a modern web-based architecture. The project combines frontend development, cloud services, and real-time database technologies to deliver a practical and scalable auction solution.
 
-#### Authentication
-
-Head to your project's console and click on `Authentication` in the menu on the left. Then go to the `Sign-in method` tab and enable the Anonymous sign-in provider.
-
-Anonymous authentication is tied to the user's browser. This means that if the user uses a different browser, or clears their site data, they will appear as a new user when they next sign up.
-
-You can read more about anonymous authentication in the [documentation](https://firebase.google.com/docs/auth/web/anonymous-auth).
-
-#### Firestore Database
-
-To set up Firestore, follow the [Firestore quickstart documentation](https://firebase.google.com/docs/firestore/quickstart).
-
-Next, navigate to the `Rules` tab and paste the following rules:
-
-```js
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Validate an incoming bid
-    function isValidBid() {
-      // Check existing bids are not being edited or deleted
-      let editedKeys = request.resource.data.diff(resource.data);
-      let changedKeys = editedKeys.changedKeys();
-      let removedKeys = editedKeys.removedKeys();
-      let numModifiedKeys = changedKeys.union(removedKeys).size();
-      // Check there is only 1 new bid
-      let addedKeys = editedKeys.addedKeys();
-      let numAddedKeys = addedKeys.size();
-      return numModifiedKeys == 0
-        && numAddedKeys == 1;
-    }
-    // Checks user has anonymous account and has "signed up" (i.e. provided a displayName)
-    function isLoggedIn() {
-      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-    }
-    // Checks the user is logged in and if their user data contains the admin password
-    function isAdmin() {
-      return isLoggedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.admin == "insert long random secret string"
-    }
-    // Make sure the uid of the requesting user matches name of the user
-    // document. The wildcard expression {userId} makes the userId variable
-    // available in rules.
-    match /users/{userId} {
-      allow read, update, delete: if isAdmin() || request.auth != null && request.auth.uid == userId;
-      allow create: if request.auth != null && request.auth.uid == userId;
-    }
-    // Auction items can be:
-    // - read by anyone
-    // - updated only if the user is logged in and the bid is valid
-    // - created or deleted by admins
-    match /auction/items {
-      allow get, list: if true;
-      allow update : if isAdmin() || isLoggedIn() && isValidBid()
-      allow create, delete: if isAdmin();
-    }
-  }
-}
-```
-
-These rules state that:
-- Users can only read and write to their own user data, keeping usernames private and admin passwords.
-- The auction document may be read by anyone and only updated if the user is logged in and is not modifying or deleting existing bids. This document is what your clients will fetch the current state of the auction from. No usernames are stored here, only the bid amount and the user's UID (which is randomly generated by Firebase and is completely non-identifying to any prying eyes).
-- Admins can access all auction and user data.
-
-### Creating an admin account
-
-The final step in setting up your auction is to create an admin account and use it to initialise and monitor your auction.
-
-To create an admin account:
-- Host your website either locally or on GitHub Pages and `Sign up` to the website. This will create the `users` collection in Firestore and add your first user document to it.
-- Navigate to the Firestore section of the Firebase console and open the document that was just created (you may need to refresh the page for the new collection to appear).
-- In this document there will be an `admin` field containing an empty string, this is where your admin password will live. You will never need to type this password, so the longer and more complicated the better, consider using something like an MD5 hash.
-- Go to your Firestore rules and replace `insert long random secret string` with the password you **just created**.
-
-> _**Please** don't reuse one of your existing passwords! While the Firestore rules should prevent bad actors from reading your user's data, don't risk it. I can't be responsible for leaked passwords due to a misconfigured project_
-
-### Initialising the auction
-
-To initialise the auctions:
-- Using the same browser you used to create your admin account, navigate to your website click the `Admin` button in the top right.
-- Then, click the `Update all items` button.
-
-The `Admin` page provides:
-- The current status of the auction in table format, including the user names of the current winners.
-- Buttons to update item details* for one (or all) of the items.
-- Buttons to delete all bids for one (or all) of the items.
-
-If the website is hosted:
-- locally, then the item(s) will be updated to match the current contents of [public\items.yml](public\items.yml).
-- on GitHub Pages, then the item(s) will be updated to match the current contents of (your equivalent of) https://hmellor.github.io/auction-website/items.yml (i.e. whatever you last pushed and deployed to GitHub Pages).
-
-> _N.B. The loading of the item data, which happens for both the update **and** delete buttons, can cause the buttons to be a little slow to react._
+---
